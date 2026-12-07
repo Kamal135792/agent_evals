@@ -1,0 +1,90 @@
+{
+  "dataset": "laude-institute/harbor-datasets datasets/swebench-verified",
+  "dataset_version": "Harbor swebench-verified@1.0 (registry alias; commit verified from trial results)",
+  "source_commit": "86723674f04e4209ac479d0fb75d9d9f44b4377e",
+  "source_task_count": 500,
+  "selection_seed": 590,
+  "selection_method": "Preserve the previous 15 held-out IDs; select 35 additional IDs by seeded shuffle and round-robin across repositories; exclude existing development IDs and documented Harbor adapter infrastructure outliers. After oracle validation, replace four new IDs that did not pass the oracle with replacements from the same SWE-bench Verified dataset.",
+  "previous_heldout_ids": [
+    "pallets__flask-5014",
+    "django__django-14539",
+    "sympy__sympy-16766",
+    "django__django-13810",
+    "psf__requests-2931",
+    "astropy__astropy-12907",
+    "sphinx-doc__sphinx-10449",
+    "sympy__sympy-13852",
+    "pydata__xarray-7393",
+    "django__django-11138",
+    "mwaskom__seaborn-3069",
+    "sympy__sympy-15599",
+    "django__django-13670",
+    "pylint-dev__pylint-6903",
+    "matplotlib__matplotlib-25122"
+  ],
+  "new_expansion_ids": [
+    "astropy__astropy-13033",
+    "django__django-16642",
+    "matplotlib__matplotlib-25332",
+    "mwaskom__seaborn-3187",
+    "psf__requests-1142",
+    "pydata__xarray-3151",
+    "pylint-dev__pylint-4551",
+    "pytest-dev__pytest-5787",
+    "scikit-learn__scikit-learn-13779",
+    "sphinx-doc__sphinx-9230",
+    "sympy__sympy-12096",
+    "astropy__astropy-13236",
+    "django__django-16082",
+    "matplotlib__matplotlib-26113",
+    "psf__requests-5414",
+    "pydata__xarray-4687",
+    "pylint-dev__pylint-8898",
+    "pytest-dev__pytest-6202",
+    "scikit-learn__scikit-learn-25931",
+    "sphinx-doc__sphinx-9367",
+    "sympy__sympy-18211",
+    "astropy__astropy-7166",
+    "django__django-12708",
+    "matplotlib__matplotlib-20826",
+    "django__django-15467",
+    "pydata__xarray-4356",
+    "pylint-dev__pylint-7080",
+    "pytest-dev__pytest-5631",
+    "scikit-learn__scikit-learn-14894",
+    "sphinx-doc__sphinx-9602",
+    "sympy__sympy-12419",
+    "astropy__astropy-14096",
+    "django__django-12193",
+    "matplotlib__matplotlib-26291",
+    "psf__requests-6028"
+  ],
+  "oracle_exclusions": [
+    {
+      "task_id": "psf__requests-1724",
+      "reason": "Oracle tests repeatedly failed on outbound HTTP 429 rate limits and TLS certificate verification errors, including on a serial retry.",
+      "replacement_id": "psf__requests-1142"
+    },
+    {
+      "task_id": "psf__requests-1766",
+      "reason": "Oracle tests repeatedly failed on outbound HTTP 429 rate limits and TLS certificate verification errors, including on a serial retry.",
+      "replacement_id": "psf__requests-5414"
+    },
+    {
+      "task_id": "psf__requests-2317",
+      "reason": "Oracle tests repeatedly failed on outbound HTTP 429 rate limits and TLS certificate verification errors; a legacy pytest.raises(string) call also raises TypeError in this environment.",
+      "replacement_id": "django__django-15467"
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "reason": "The oracle solution patch could not apply: all 26 hunks failed against the task checkout.",
+      "replacement_id": "sympy__sympy-12419"
+    }
+  ],
+  "initial_oracle_job": "diversity-expanded50-oracle-batch4",
+  "initial_oracle_result": "46/50 passed",
+  "requests_serial_retry_job": "diversity-expanded50-requests-retry2",
+  "requests_serial_retry_result": "0/3 passed",
+  "replacement_oracle_job": "diversity-expanded50-replacement-oracle",
+  "replacement_oracle_result": "4/4 passed"
+}

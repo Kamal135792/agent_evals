@@ -30,6 +30,7 @@ def _task_names(config: JobConfig) -> set[str]:
         ("lucasdmo_*", {"lucasdmo_feature_merge", "lucasdmo_rebase_conflicts"}),
     ],
 )
+@pytest.mark.skipif(shutil.which("make") is None, reason="GNU make is not installed")
 def test_make_targets_resolve_all_tasks_or_the_selected_subset(
     target: str, selection: str, expected: set[str] | None, monkeypatch: pytest.MonkeyPatch
 ) -> None:

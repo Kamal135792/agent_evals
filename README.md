@@ -137,6 +137,25 @@ Once the selected sibling implementation is ready, omit `--print-config` to run
 it. In Harbor 0.24.0, use `--agent` together with CLI `--model` to replace a YAML
 agent/model list; `--model` alone retains the YAML list.
 
+## SWE-bench Verified
+
+[`experiments/swebench_verified/`](experiments/swebench_verified/) defines a pinned,
+20-instance subset of Harbor's `swebench-verified@1.0` registry dataset. It keeps
+five development instances separate from fifteen held-out instances and includes
+commands for previewing, oracle validation, and model-backed runs. Start with:
+
+```sh
+make swebench-preview
+make swebench-oracle
+make swebench-agent
+```
+
+The default target uses the development split. Set
+`SWEBENCH_CONFIG=experiments/swebench_verified/held-out.yaml` only after the agent
+configuration is frozen. SWE-bench environments are much larger and slower than
+the local course tasks; validate the oracle before counting an instance in an
+experiment.
+
 ## Tasks and generated output
 
 [`tasks/krisj_fix_add/`](tasks/krisj_fix_add/) is a minimal task that fixes a broken

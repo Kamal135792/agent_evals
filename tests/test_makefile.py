@@ -15,6 +15,7 @@ def cleanup_workspace(tmp_path: Path, request: pytest.FixtureRequest) -> Path:
     return project
 
 
+@pytest.mark.skipif(shutil.which("make") is None, reason="GNU make is not installed")
 def test_clean_removes_generated_outputs_and_preserves_project(cleanup_workspace: Path) -> None:
     generated = [
         "jobs/trial/result.json",

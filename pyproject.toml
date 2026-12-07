@@ -39,4 +39,4 @@ venv = ".venv"
 
 [tool.pytest.ini_options]
 # Task verifiers depend on the sandbox filesystem and run through Harbor.
-addopts = "--ignore=tasks --ignore=jobs"
+addopts = "--ignore=tasks --ignore=jobs --ignore=ppha_jobs --ignore-glob=**/jobs/** --ignore-glob=**/*_jobs/**"

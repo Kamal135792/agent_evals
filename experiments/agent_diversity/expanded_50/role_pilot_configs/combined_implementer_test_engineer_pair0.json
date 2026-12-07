@@ -1,0 +1,43 @@
+{
+  "job_name": "diversity-role-pilot-combined_implementer_test_engineer_pair0",
+  "jobs_dir": "experiments/agent_diversity/expanded_50/role_pilot_jobs",
+  "n_attempts": 1,
+  "n_concurrent_trials": 1,
+  "retry": {
+    "max_retries": 0
+  },
+  "environment": {
+    "type": "docker"
+  },
+  "datasets": [
+    {
+      "name": "swebench-verified",
+      "version": "1.0",
+      "task_names": [
+        "sphinx-doc__sphinx-9461",
+        "pytest-dev__pytest-5262",
+        "django__django-16263",
+        "django__django-14170",
+        "scikit-learn__scikit-learn-12585"
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "import_path": "eval_adapters.local:LocalCliAgent",
+      "model_name": "openai/gpt-5.6-luna",
+      "kwargs": {
+        "agent": "diversity_agent",
+        "package_path": "../590_agents",
+        "env_file": "../590_agents/.env"
+      },
+      "env": {
+        "AGENTS590_DIVERSITY_CONDITION": "combined",
+        "AGENTS590_DIVERSITY_PAIR": "0",
+        "AGENTS590_ROLE_PROFILE": "implementer_test_engineer",
+        "AGENTS590_MODEL_A": "openai/gpt-5.6-luna",
+        "AGENTS590_MODEL_B": "openai/gpt-5.6-terra"
+      }
+    }
+  ]
+}

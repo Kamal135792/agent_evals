@@ -1,0 +1,92 @@
+﻿"task","pass","reward","input_tokens","output_tokens","cached_input_tokens","total_input_output_tokens","cap_stop","rate_limited","agent_reported_missing_test_deps","exception_type","exception_message"
+"astropy__astropy-12907__ciUTs7a","True","1.0","34967","1296","26934","36263","False","False","False","",""
+"astropy__astropy-13033__JpXiBQ6","False","0.0","45521","3429","35004","48950","False","False","True","",""
+"astropy__astropy-13236__YaPCZDE","False","0.0","80101","2926","66288","83027","False","False","True","",""
+"astropy__astropy-14096__PXWe6xh","True","1.0","124183","4895","109135","129078","False","False","False","",""
+"astropy__astropy-7166__QU4THQf","True","1.0","32320","1440","26436","33760","False","False","False","",""
+"django__django-11138__nWrqMTt","True","1.0","355610","7817","330683","363427","False","False","False","",""
+"django__django-12193__PD6d9mF","False","0.0","43679","1479","34787","45158","False","False","False","",""
+"django__django-12708__gpm8adU","True","1.0","366997","4920","348641","371917","False","False","False","",""
+"django__django-13670__wn8ZPbL","True","1.0","27430","1041","21059","28471","False","False","False","",""
+"django__django-13810__Rz5KGn2","True","1.0","85692","3113","74950","88805","False","False","False","",""
+"django__django-14539__aztgzQK","True","1.0","70844","6328","57610","77172","False","False","True","",""
+"django__django-15467__GS7EG5J","True","1.0","30155","1466","23240","31621","False","False","False","",""
+"django__django-16082__5hhbW9P","True","1.0","42152","1296","33419","43448","False","False","False","",""
+"django__django-16642__9WAUw9A","False","0.0","45886","2753","33646","48639","False","False","False","",""
+"matplotlib__matplotlib-20826__gjTZZGo","False","0.0","246424","6293","225370","252717","False","False","False","",""
+"matplotlib__matplotlib-25122__ryxvcds","True","1.0","60005","2288","51982","62293","False","False","False","",""
+"matplotlib__matplotlib-25332__7EMdwV7","True","1.0","60043","2196","47679","62239","False","False","False","",""
+"matplotlib__matplotlib-26113__swnwzab","False","0.0","2856","2092","0","4948","False","False","False","",""
+"matplotlib__matplotlib-26291__6QiCNeP","False","0.0","80112","2329","70821","82441","False","False","False","",""
+"mwaskom__seaborn-3069__2beRrRL","True","1.0","161505","4163","130588","165668","False","False","False","",""
+"mwaskom__seaborn-3187__UqPxsYk","False","0.0","35844","2603","26302","38447","False","True","False","ApiRateLimitError","Command failed (exit 1): /installed-agent/agents590/venv/bin/python -m agents590 kamalv_agent -i 'Wrong legend values of large ranges
+As of 0.12.1, legends describing large numbers that were created using `ScalarFormatter` with an offset are formatted without their multiplicative offset value. An example:
+```python
+import seaborn as sns
+import seaborn.objects as so
+
+penguins = sns.load_dataset(""Penguins"")
+penguins[""body_mass_mg""] = penguins[""body_mass_g""]*1000
+(
+    so.Plot(
+        penguins, x=""bill_length_mm"", y=""bill_depth_mm"",
+        color=""species"", pointsize=""body_mass_mg"",
+    )
+    .add(so.Dot())
+)
+```
+The code creates the following plot:
+![image](https://user-images.githubusercontent.com/13831112/205512305-778966db-f8d8-43f3-a2c0-5e5ce95bae39.png)
+which is wrong because `body_mass_mg` is in the order of 1E6. The issue also reproduces if you create the mentioned plot using `scatterplot`.
+
+I believe the issue stems from not using the offset value of the `ScalarFormatter` used to generate the tick labels:
+https://github.com/mwaskom/seaborn/blob/ba786bc14eb255f6b4fb7619c8210c5a8016a26f/seaborn/_core/scales.py#L377-L382
+Examining the code of `ScalarFormatter` suggests the issue also depends on the following rcParam settings:
+`mpl.rcParams['""'""'axes.formatter.useoffset'""'""']`
+`mpl.rcParams['""'""'axes.formatter.offset_threshold'""'""']`
+However, I did not test it.
+
+The offset value can be safely retrieved from all formatters and based on that it can be used to create the legend title and/or labels.
+' --model openai/gpt-6-luna
+stdout: [agents590] Requesting model response (step 1/100).
+[agents590] Running tool: run_shell.
+[agents590] Finished tool: run_shell.
+[agents590] Requesting model response (step 2/100).
+[agents590] Running tool: run_shell.
+[agents590] Finished tool: run_she ... [2670 chars truncated] ... ient.py"", line 1992, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/installed-agent/agents590/venv/lib/python3.12/site-packages/openai/_base_client.py"", line 1777, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'The system is currently experiencing high demand and cannot process your request. Your request exceeds the maximum usage size allowed during peak load. For improved capacity reliability, consider switching to Provisioned Throughput.', 'type': 'too_many_requests', 'param': None, 'code': 'no_capacity'}}
+
+stderr: None"
+"pallets__flask-5014__HKksQfs","True","1.0","47660","1320","39406","48980","False","False","True","",""
+"psf__requests-1142__QXQ9zhp","False","0.0","66531","2151","55575","68682","False","False","False","",""
+"psf__requests-2931__ideLXEP","False","0.0","66935","1825","57367","68760","False","False","False","",""
+"psf__requests-5414__nr5Qoma","True","1.0","38018","1744","30861","39762","False","False","True","",""
+"psf__requests-6028__ZsF7mWf","False","0.0","586","1361","0","1947","False","False","False","",""
+"pydata__xarray-3151__GYi5YYm","True","1.0","86673","2161","76914","88834","False","False","False","",""
+"pydata__xarray-4356__YCHBDDt","True","1.0","60594","2718","51424","63312","False","False","False","",""
+"pydata__xarray-4687__vB2Nh7o","True","1.0","138698","4841","125140","143539","False","False","False","",""
+"pydata__xarray-7393__4aihMxy","True","1.0","136563","2225","121551","138788","False","False","True","",""
+"pylint-dev__pylint-4551__D5eBMkF","False","0.0","179754","5615","163687","185369","False","False","False","",""
+"pylint-dev__pylint-6903__Y28N3zp","True","1.0","41817","2219","36004","44036","False","False","False","",""
+"pylint-dev__pylint-7080__LNHHmDa","False","0.0","128566","1932","114103","130498","False","False","True","",""
+"pylint-dev__pylint-8898__PjbzH3D","True","1.0","130861","4460","119161","135321","False","False","False","",""
+"pytest-dev__pytest-5631__JTSqZoy","True","1.0","43286","1611","36694","44897","False","False","True","",""
+"pytest-dev__pytest-5787__KuHnBKY","False","0.0","256745","4687","235906","261432","False","False","False","",""
+"pytest-dev__pytest-6202__YoVEx39","True","1.0","117102","3527","101544","120629","False","False","True","",""
+"scikit-learn__scikit-learn-13779__bjqKPuy","True","1.0","46459","1374","37227","47833","False","False","False","",""
+"scikit-learn__scikit-learn-14894__vmHTJT8","True","1.0","53320","1747","43440","55067","False","False","False","",""
+"scikit-learn__scikit-learn-25931__QZ22hMi","True","1.0","80150","2825","70100","82975","False","False","False","",""
+"sphinx-doc__sphinx-10449__eGkd6TQ","True","1.0","122109","2087","107077","124196","False","False","False","",""
+"sphinx-doc__sphinx-9230__jG9naVj","True","1.0","192177","3063","175859","195240","False","False","True","",""
+"sphinx-doc__sphinx-9367__GmJachS","True","1.0","35346","2154","28665","37500","False","False","True","",""
+"sphinx-doc__sphinx-9602__ZjUdxFK","False","0.0","124747","5910","105590","130657","False","False","True","",""
+"sympy__sympy-12096__8yF3w3g","True","1.0","43757","3564","34604","47321","False","False","False","",""
+"sympy__sympy-12419__keJGfPd","False","0.0","2674","2445","0","5119","False","False","False","",""
+"sympy__sympy-13852__XsmA7Pc","False","0.0","46786","2228","37873","49014","False","False","True","",""
+"sympy__sympy-15599__7oLLMzW","False","0.0","28237","1418","20552","29655","False","False","False","",""
+"sympy__sympy-16766__i5EWFGh","False","0.0","96921","2196","85603","99117","False","False","False","",""
+"sympy__sympy-18211__eaev5Ra","False","0.0","406393","5123","382921","411516","False","False","False","",""

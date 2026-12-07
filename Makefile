@@ -1,4 +1,4 @@
-.PHONY: setup check test clean agent oracle baseline
+.PHONY: setup check test clean agent oracle baseline swebench-preview swebench-oracle swebench-agent
 
 AGENTS_PROJECT ?= ../590_agents
 AGENT ?= krisj_starter
@@ -6,6 +6,7 @@ TASKS ?=
 MODEL ?=
 ENV_FILE ?=
 ARGS ?=
+SWEBENCH_CONFIG ?= experiments/swebench_verified/development.yaml
 
 TASK_FLAGS = $(foreach task,$(TASKS),--include-task-name "$(task)")
 
@@ -42,3 +43,12 @@ oracle:
 # The unmodified task should earn a reward of 0.
 baseline:
 	uv run --locked harbor run --path tasks $(TASK_FLAGS) --agent nop --env docker $(ARGS)
+
+swebench-preview:
+	uv run --locked harbor run --config $(SWEBENCH_CONFIG) --print-config
+
+swebench-oracle:
+	uv run --locked harbor run --config $(SWEBENCH_CONFIG) --agent oracle $(ARGS)
+
+swebench-agent:
+	uv run --locked harbor run --config $(SWEBENCH_CONFIG) $(ARGS)

@@ -1,0 +1,24 @@
+n_attempts: 1
+n_concurrent_trials: 1
+retry:
+  max_retries: 0
+environment:
+  type: docker
+datasets:
+  - path: tasks
+    task_names:
+      - annabel9_list_modified_files
+      - calebhan_move_function
+      - kamalv_skill_release_note
+      - krisj_fix_add
+      - lucasdmo_feature_merge
+      - webp_variable_rename
+      - yewons_update_resource_path
+      - yitsui_add-input-validation
+agents:
+  - import_path: eval_adapters.local:LocalCliAgent
+    model_name: openai/gpt-5.6-luna
+    kwargs:
+      agent: kamalv_agent
+      package_path: ../590_agents
+      env_file: ../590_agents/.env

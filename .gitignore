@@ -14,5 +14,18 @@ build/
 .env.*
 !.env.example
 jobs/
+**/jobs/
+**/*_jobs/
+ppha_jobs/
 .harbor/
+.presentation_build/
+.codex_build_slides.ps1
+
+# Presentation exports and rendered previews are maintained separately from the harness.
+/experiments/agent_diversity/expanded_50/*.pptx
+/experiments/agent_diversity/expanded_50/*.pdf
+/experiments/agent_diversity/expanded_50/preview-*.jpg
+/experiments/agent_diversity/expanded_50/matrix2_preview.png
+/experiments/agent_diversity/expanded_50/final_slide_previews/
+/experiments/agent_diversity/expanded_50/three_matrix_preview/
 .DS_Store

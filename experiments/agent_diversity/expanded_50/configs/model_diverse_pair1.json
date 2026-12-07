@@ -1,0 +1,88 @@
+{
+  "job_name": "diversity-swe-expanded50-model_diverse-pair1",
+  "jobs_dir": "experiments/agent_diversity/expanded_50/jobs",
+  "n_attempts": 1,
+  "n_concurrent_trials": 1,
+  "retry": {
+    "max_retries": 0
+  },
+  "environment": {
+    "type": "docker"
+  },
+  "datasets": [
+    {
+      "name": "swebench-verified",
+      "version": "1.0",
+      "task_names": [
+        "pallets__flask-5014",
+        "django__django-14539",
+        "sympy__sympy-16766",
+        "django__django-13810",
+        "psf__requests-2931",
+        "astropy__astropy-12907",
+        "sphinx-doc__sphinx-10449",
+        "sympy__sympy-13852",
+        "pydata__xarray-7393",
+        "django__django-11138",
+        "mwaskom__seaborn-3069",
+        "sympy__sympy-15599",
+        "django__django-13670",
+        "pylint-dev__pylint-6903",
+        "matplotlib__matplotlib-25122",
+        "astropy__astropy-13033",
+        "django__django-16642",
+        "matplotlib__matplotlib-25332",
+        "mwaskom__seaborn-3187",
+        "psf__requests-1142",
+        "pydata__xarray-3151",
+        "pylint-dev__pylint-4551",
+        "pytest-dev__pytest-5787",
+        "scikit-learn__scikit-learn-13779",
+        "sphinx-doc__sphinx-9230",
+        "sympy__sympy-12096",
+        "astropy__astropy-13236",
+        "django__django-16082",
+        "matplotlib__matplotlib-26113",
+        "psf__requests-5414",
+        "pydata__xarray-4687",
+        "pylint-dev__pylint-8898",
+        "pytest-dev__pytest-6202",
+        "scikit-learn__scikit-learn-25931",
+        "sphinx-doc__sphinx-9367",
+        "sympy__sympy-18211",
+        "astropy__astropy-7166",
+        "django__django-12708",
+        "matplotlib__matplotlib-20826",
+        "django__django-15467",
+        "pydata__xarray-4356",
+        "pylint-dev__pylint-7080",
+        "pytest-dev__pytest-5631",
+        "scikit-learn__scikit-learn-14894",
+        "sphinx-doc__sphinx-9602",
+        "sympy__sympy-12419",
+        "astropy__astropy-14096",
+        "django__django-12193",
+        "matplotlib__matplotlib-26291",
+        "psf__requests-6028"
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "import_path": "eval_adapters.local:LocalCliAgent",
+      "model_name": "openai/gpt-5.6-luna",
+      "kwargs": {
+        "agent": "diversity_agent",
+        "package_path": "../590_agents",
+        "env_file": "../590_agents/.env"
+      },
+      "env": {
+        "AGENTS590_DIVERSITY_CONDITION": "model_diverse",
+        "AGENTS590_DIVERSITY_PAIR": "1",
+        "AGENTS590_MODEL_A": "openai/gpt-5.6-luna",
+        "AGENTS590_MODEL_B": "openai/gpt-5.6-terra",
+        "AGENTS590_ROLE_PROFILE": "implementer_reviewer"
+      }
+    }
+  ]
+}

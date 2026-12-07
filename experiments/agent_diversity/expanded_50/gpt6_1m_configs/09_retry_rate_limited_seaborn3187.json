@@ -1,0 +1,35 @@
+{
+    "job_name":  "gpt6-1m-single-baseline-retry-seaborn3187-r1",
+    "jobs_dir":  "experiments/agent_diversity/expanded_50/gpt6_1m_jobs",
+    "n_attempts":  1,
+    "n_concurrent_trials":  1,
+    "retry":  {
+                  "max_retries":  0
+              },
+    "environment":  {
+                        "type":  "docker"
+                    },
+    "datasets":  [
+                     {
+                         "name":  "swebench-verified",
+                         "version":  "1.0",
+                         "task_names":  [
+                                            "mwaskom__seaborn-3187"
+                                        ]
+                     }
+                 ],
+    "agents":  [
+                   {
+                       "import_path":  "eval_adapters.local:LocalCliAgent",
+                       "model_name":  "openai/gpt-6-luna",
+                       "kwargs":  {
+                                      "agent":  "kamalv_agent",
+                                      "package_path":  "../590_agents",
+                                      "env_file":  "../590_agents/.env"
+                                  },
+                       "env":  {
+                                   "AGENTS590_MAX_TOTAL_TOKENS":  "1000000"
+                               }
+                   }
+               ]
+}

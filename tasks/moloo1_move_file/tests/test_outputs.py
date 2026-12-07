@@ -4,7 +4,7 @@ from pathlib import Path
 
 NEW_PATH = Path("/app/new_dir/file.py")
 OLD_PATH = Path("/app/file.py")
-ORIGINAL_CONTENTS = b'"hi"\n'
+ORIGINAL_CONTENTS = Path("/opt/original_file.py").read_bytes()
 
 
 def test_file_in_new_directory():

@@ -3,4 +3,5 @@ FROM python:3.12-slim-bookworm
 RUN python -m pip install --no-cache-dir pytest==9.1.1
 
 WORKDIR /app
+COPY file.py /opt/original_file.py
 COPY file.py /app/file.py
